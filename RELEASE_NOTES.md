@@ -1,4 +1,4 @@
-# Bluetooth and Kindle Click Controller v1.8.0
+# Bluetooth and Kindle Click Controller v1.8.0.1
 
 ## 中文
 
