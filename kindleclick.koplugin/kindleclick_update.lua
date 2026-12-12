@@ -26,6 +26,7 @@ Update.FILES = {
     "kindleclick_gettext.lua",
     "kindleclick_icons.lua",
     "kindleclick_log.lua",
+    "kindleclick_platform.lua",
     "kindleclick_update.lua",
     "kindleclick_zenos.lua",
     "manifest.txt",

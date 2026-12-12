@@ -8,6 +8,7 @@ never starts a listener, scan, or recurring task.
 local Bluetooth = require("kindleclick_bluetooth")
 local Device = require("device")
 local Log = require("kindleclick_log")
+local Platform = require("kindleclick_platform")
 local _ = require("kindleclick_gettext")
 
 local Diagnostics = {}
@@ -43,14 +44,15 @@ function Diagnostics.collect()
         _("Kindle Click Diagnostics"),
         _("Time: ") .. os.date("%Y-%m-%d %H:%M:%S"),
         _("Device: ") .. present(Device.model),
+        _("Platform: ") .. Platform.describe(),
         "",
         _("Plugin status"),
         _("Bluetooth enabled: ") .. tostring(status.enabled),
         _("Connected device: ") .. present(status.device_name),
         _("Native Click pass-through: ") .. tostring(status.native_click),
-        "KOReader hasKeys：" .. tostring(Device:hasKeys()),
-        "KEY_PAGEUP (104)：" .. present(event_map[104]),
-        "KEY_PAGEDOWN (109)：" .. present(event_map[109]),
+        _("KOReader hasKeys: ") .. tostring(Device:hasKeys()),
+        _("KEY_PAGEUP (104): ") .. present(event_map[104]),
+        _("KEY_PAGEDOWN (109): ") .. present(event_map[109]),
         _("Brightness down KEY_BRIGHTNESSDOWN (224): handled by native input_manager"),
         _("Brightness up KEY_BRIGHTNESSUP (225): handled by native input_manager"),
         _("Both side buttons sleep KEY_POWER (116): handled by native input_manager / powerd"),

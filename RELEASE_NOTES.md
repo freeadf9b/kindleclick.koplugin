@@ -1,13 +1,14 @@
-# Kindle Click 蓝牙 v1.7.21 / Kindle Click Bluetooth v1.7.21
+# Bluetooth and Kindle Click Controller v1.8.0
 
 ## 中文
 
 ### 本次更新
 
-- 修复菜单复选框与实际蓝牙状态不同步的问题：分类条目不再显示勾选，开关项改为显示「开启蓝牙 / 关闭蓝牙」。
-- 界面跟随 KOReader 语言：中文界面显示中文，英文界面显示英文；插件更名为「Kindle蓝牙和翻页器」（英文界面：Bluetooth and Kindle Click Controller）。
-- 内置更新更稳妥：更新清单的路径会严格校验，拒绝任何越出插件目录的条目，并限制条目数量与单个文件大小。
-- 修复从旧版本升级时无法创建 `l10n/` 子目录、导致内置更新失败的问题。
+- 文档新增醒目提示：保持 Wi-Fi 开启可显著降低蓝牙假死概率；附用户实测待机耗电（Wi-Fi 关、蓝牙开约 1–1.5%/h；两者都开约 1.5–2%/h）。
+- 明确支持范围：面向 2024 年后、可安装 5.20.1 及以上固件、原生支持 Click 的 Kindle；PW6 已实机验证，Scribe 待验证，其他机型由能力探测决定可用功能。
+- 新增平台探测：读取机型、固件、内核、`/dev/stpbt` 与 upstart 蓝牙服务；「重建蓝牙传输层」只在具备这些条件的设备上显示，其他机型不再出现可能中途失败的入口。
+- 诊断信息新增平台一行，方便用户反馈机型差异。
+- 修正诊断页少量中文字面量，英文界面不再夹带中文。
 
 ### 升级
 
@@ -20,10 +21,11 @@
 
 ### Changes
 
-- Fixed the menu checkbox getting out of sync with the real Bluetooth state: the category entry no longer shows a tick, and the switch item now reads "Turn Bluetooth on / Turn Bluetooth off".
-- The UI now follows KOReader's language: Chinese in a Chinese UI, English otherwise. The plugin is now named "Bluetooth and Kindle Click Controller" (Chinese UI: Kindle蓝牙和翻页器).
-- Hardened the built-in updater: manifest paths are validated and anything escaping the plugin directory is rejected, with limits on entry count and file size.
-- Fixed in-app updates failing from older versions because the `l10n/` subdirectory could not be created.
+- Added a prominent note to the docs: keeping Wi-Fi on greatly reduces Bluetooth wedge after sleep, with measured standby drain (Wi-Fi off + Bluetooth on ≈ 1–1.5%/h; both on ≈ 1.5–2%/h).
+- Clarified supported devices: 2024 and later Kindles with firmware 5.20.1+ and native Click integration. PW6 is verified, Scribe is being tested, and other models get capabilities by probing rather than a hardcoded allowlist.
+- Added platform detection (model, firmware, kernel, `/dev/stpbt`, upstart Bluetooth jobs). The experimental transport rebuild is now shown only where it can actually run.
+- Diagnostics now include one platform line to make model differences easy to report.
+- Fixed a few Chinese literals in diagnostics so the English UI no longer mixes languages.
 
 ### Upgrade
 

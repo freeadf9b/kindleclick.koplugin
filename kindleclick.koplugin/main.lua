@@ -13,6 +13,7 @@ end
 
 local Bluetooth = require("kindleclick_bluetooth")
 local Backend = require("kindleclick_backend")
+local Platform = require("kindleclick_platform")
 local Dispatcher = require("dispatcher")
 local Event = require("ui/event")
 local Icons = require("kindleclick_icons")
@@ -758,16 +759,23 @@ function KindleClick:_showQuickMenu()
     if self.state and self.state.known then
         toggle_text = self.state.enabled and _("Turn Bluetooth off") or _("Turn Bluetooth on")
     end
-    dialog = ButtonDialog:new{
-        buttons = {
-            { { text = toggle_text, callback = close_and(function() self:onToggleBluetooth() end) } },
-            { { text = _("Connect Kindle Click"), callback = close_and(function() self:_connectClick(true) end) } },
-            { { text = _("Rebuild Bluetooth transport (experimental)..."), callback = close_and(function() self:_rebuildTransportPrompt() end) } },
-            { { text = string.format(_("Check for updates (v%s)"), self.version or "?"), callback = close_and(function() self:_checkUpdates() end) } },
-            { { text = _("Diagnostics"), callback = close_and(function() self:_showDiagnostics() end) } },
-            { { text = _("Cancel"), callback = function() UIManager:close(dialog) end } },
-        },
+    local buttons = {
+        { { text = toggle_text, callback = close_and(function() self:onToggleBluetooth() end) } },
+        { { text = _("Connect Kindle Click"), callback = close_and(function() self:_connectClick(true) end) } },
     }
+    if Platform.canRebuildTransport() then
+        table.insert(buttons, { {
+            text = _("Rebuild Bluetooth transport (experimental)..."),
+            callback = close_and(function() self:_rebuildTransportPrompt() end),
+        } })
+    end
+    table.insert(buttons, { {
+        text = string.format(_("Check for updates (v%s)"), self.version or "?"),
+        callback = close_and(function() self:_checkUpdates() end),
+    } })
+    table.insert(buttons, { { text = _("Diagnostics"), callback = close_and(function() self:_showDiagnostics() end) } })
+    table.insert(buttons, { { text = _("Cancel"), callback = function() UIManager:close(dialog) end } })
+    dialog = ButtonDialog:new{ buttons = buttons }
     UIManager:show(dialog)
 end
 
@@ -798,7 +806,7 @@ function KindleClick:addToMainMenu(menu_items)
         end,
         sub_item_table_func = function()
             self:_refreshStatus(true)
-            return {
+            local items = {
                 {
                     -- Text instead of a checkbox: the checkmark was drawn from a
                     -- cached state and could stay ticked after the toggle, and it
@@ -864,12 +872,6 @@ function KindleClick:addToMainMenu(menu_items)
                     separator = true,
                 },
                 {
-                    text = _("Rebuild Bluetooth transport (experimental)..."),
-                    keep_menu_open = true,
-                    callback = function() self:_rebuildTransportPrompt() end,
-                    separator = true,
-                },
-                {
                     text = _("Diagnostics"),
                     keep_menu_open = true,
                     callback = function() self:_showDiagnostics() end,
@@ -887,6 +889,17 @@ function KindleClick:addToMainMenu(menu_items)
                     separator = true,
                 },
             }
+            -- The rebuild path depends on upstart jobs and /dev/stpbt; hide it on
+            -- models/firmware that do not expose them instead of failing halfway.
+            if Platform.canRebuildTransport() then
+                table.insert(items, 8, {
+                    text = _("Rebuild Bluetooth transport (experimental)..."),
+                    keep_menu_open = true,
+                    callback = function() self:_rebuildTransportPrompt() end,
+                    separator = true,
+                })
+            end
+            return items
         end,
     }
 end

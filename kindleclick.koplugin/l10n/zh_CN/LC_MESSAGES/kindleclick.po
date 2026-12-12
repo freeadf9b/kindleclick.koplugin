@@ -560,3 +560,19 @@ msgstr "诊断文件已保存到："
 msgctxt "Kindle Click"
 msgid "Could not save diagnostics to:"
 msgstr "无法保存诊断文件："
+
+msgctxt "Kindle Click"
+msgid "Platform: "
+msgstr "平台："
+
+msgctxt "Kindle Click"
+msgid "KOReader hasKeys: "
+msgstr "KOReader hasKeys："
+
+msgctxt "Kindle Click"
+msgid "KEY_PAGEUP (104): "
+msgstr "KEY_PAGEUP (104)："
+
+msgctxt "Kindle Click"
+msgid "KEY_PAGEDOWN (109): "
+msgstr "KEY_PAGEDOWN (109)："

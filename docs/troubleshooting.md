@@ -25,11 +25,13 @@ The report includes input devices, relevant processes, LIPC properties, Bluetoot
 
 The native Bluetooth stack occasionally wedges after a long sleep: `BTstate` reads 0, the LIPC writes are accepted, but nobody holds `/dev/stpbt`, so the requests never reach the controller.
 
+Keeping Wi-Fi on greatly reduces how often this happens: two weeks of daily use with Wi-Fi left on produced no wedge after sleep. The trade-off is standby drain of roughly 1–1.5%/h with Wi-Fi off and Bluetooth on, versus 1.5–2%/h with both on (user measurement on KPW6).
+
 What to try, in order:
 
 1. **Wake and wait.** The plugin sends at most one enable request at about 45 seconds and then watches read-only for up to 30 minutes. The native stack often recovers by itself.
 2. **Close the cover for a minute.** A short sleep usually reloads the WMT firmware and clears the wedge.
-3. **Kindle Click → Rebuild Bluetooth transport (experimental).** A confirmation dialog appears first. It stops `acsbtfd`, `btmanagerd`, and `wmt_service`, confirms the `wmt_cdev_bt` reference count is 0, then restarts them in reverse order. Wi-Fi shares the WMT transport and may drop briefly; in the worst case a device restart is required. It never changes airplane mode or the Wi-Fi switch.
+3. **Kindle Click → Rebuild Bluetooth transport (experimental).** This item is only shown when the device exposes `/dev/stpbt` and the upstart Bluetooth jobs; other models hide it. A confirmation dialog appears first. It stops `acsbtfd`, `btmanagerd`, and `wmt_service`, confirms the `wmt_cdev_bt` reference count is 0, then restarts them in reverse order. Wi-Fi shares the WMT transport and may drop briefly; in the worst case a device restart is required. It never changes airplane mode or the Wi-Fi switch.
 4. **Restart the Kindle** if the rebuild fails.
 
 The plugin deliberately does **not** restart services automatically: tests showed that restarting only `acsbtfd` / `btmanagerd` resets userspace without rebuilding the transport, and can delay the native recovery.
